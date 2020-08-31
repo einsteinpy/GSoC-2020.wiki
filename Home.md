@@ -100,9 +100,10 @@ I present some of the plots, produced through the final API, below. The plots sh
 >
 > ![Kerr Whirl & Parametric](https://raw.githubusercontent.com/einsteinpy/GSoC-2020/master/Images/Selected%20for%20Wiki/Final%20API%20Whirl%20%26%20Parametric.png)
 
-> Kerr (Extremal, Spin = 0.99) Time-like Constant Radius Orbit Animation:
+> Kerr (Extremal, Spin = 0.99) Time-like Constant Radius Orbit Animation (60FPS):
 >
 > ![Animation 60fps](https://github.com/einsteinpy/GSoC-2020/raw/master/Images/Selected%20for%20Wiki/ani.gif)
+###### (Open the animation .gif in a new tab, if it seems glitchy.)
 
 Furthermore, I have added example Jupyter Notebooks for all the new changes and additions, as part of EinsteinPy Documentation, which can be accessed [here](https://docs.einsteinpy.org/en/latest/jupyter.html).
 
