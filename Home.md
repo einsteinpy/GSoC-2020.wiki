@@ -129,7 +129,7 @@ Since, the discussions regarding the RT module were held in previous meetings, I
 > * [Custom Error class for `coordinates`](https://github.com/einsteinpy/einsteinpy/issues/526)
 > * [Improving the python back-end in `geodesic`](https://github.com/einsteinpy/einsteinpy/issues/535)
 
-It has been an absolutely awesome experience working on this project with EinsteinPy, and with my mentors. The community has been really supportive and easy to talk to, in all my interactions. I would also like to thank my mentors, especially Shreyas, who was patient with me, while explaining a lot of things about code and was understanding, when I had to take a week off, due to my semester closure and submissions and then, COVID tests and procedures. He also helped me with the packaging of `einsteinpy_geodesics`. I would love to continue working with EinsteinPy as a member and a contributor.
+It has been an absolutely awesome experience working on this project with EinsteinPy, and with my mentors. The community has been really supportive and easy to talk to, in all my interactions. I would also like to thank my mentors, especially Shreyas, who was patient with me, while explaining a lot of things about code and was understanding, when I had to take a week off, due to my semester closure and submissions and then, COVID tests and procedures. He also helped me with the packaging of `einsteinpy_geodesics`. I would love to continue working with EinsteinPy, as a member and a contributor.
 
 **Finally, I thank Google Summer of Code for structuring and managing the program so well.**
 
