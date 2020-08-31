@@ -14,7 +14,7 @@
 **Project**: https://summerofcode.withgoogle.com/projects/#5023440827842560
 
 ### Project Description:
-The main goals of the project were to implement Null Geodesic calculation & plotting in Kerr and Schwarzschild spacetimes, that would help visualize some important aspects of general relativity, such as frame dragging, and Radiative Transfer, that would lead to redshift calculations and obtaining black hole shadow.
+The main goals of this project were to implement Null Geodesic calculation & plotting in Kerr and Schwarzschild spacetimes, that would help visualize some important aspects of general relativity, such as frame dragging; and Radiative Transfer, that would lead to redshift calculations and obtaining black hole shadow.
 
 #### Project GitHub Repository: https://github.com/einsteinpy/einsteinpy
 
@@ -22,13 +22,13 @@ The main goals of the project were to implement Null Geodesic calculation & plot
 
 #### All my GSoC blogs can be found here: https://dev.to/jes24/ (N.B.: I have posted only GSoC 2020-related blogs here)
 
-#### All the resources (papers, own codes and generated images) can be found here: https://github.com/einsteinpy/GSoC-2020
+#### All the resources (papers, own codes and generated images) can be found here: https://github.com/einsteinpy/GSoC-2020 (**This Repository**)
 
 ***
 
 ### Project Implementation:
 
-I started with a survey of the existing literature, to know more about the project and to find an efficient implementation for calculating Null Geodesics and performing Radiative Transfer. The papers, perused during the survey can be found in this repo, under this [link](https://github.com/einsteinpy/GSoC-2020/tree/master/Resources/Papers/Papers%20from%20Literature%20Survey). In consultation with my mentors, we decided on a numerical scheme, similar to [`RAPTOR`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/RAPTOR%20-%20Bronzwaer%20-%202018.pdf) (Bronzwaer et al, 2018) and [`Odyssey`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/ODYSSEY%20-%20Pu%20-%202016.pdf) (Pu et al, 2016), as the (then) `geodesic` module was structurally similar, so, we would have minimal API breakage. Also, a numerical scheme is easily integrable with radiative transfer calculations (See Sec. 1, `RAPTOR`).
+I started with a survey of the existing literature, to know more about the project and to find an efficient implementation for calculating Null Geodesics and performing Radiative Transfer. The papers, perused during the survey can be found in this repo ([Direct link](https://github.com/einsteinpy/GSoC-2020/tree/master/Resources/Papers/Papers%20from%20Literature%20Survey)). In consultation with my mentors, we decided on a numerical scheme, similar to [`RAPTOR`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/RAPTOR%20-%20Bronzwaer%20-%202018.pdf) (Bronzwaer et al, 2018) and [`Odyssey`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/ODYSSEY%20-%20Pu%20-%202016.pdf) (Pu et al, 2016), as the (then) `geodesic` module was structurally similar, so, we would have minimal API breakage. Also, a numerical scheme is easily integrable with radiative transfer calculations (See Sec. 1, `RAPTOR`). More details can be found in my EinsteinPy Proposal for Enhancement (EPE) [here](https://github.com/JeS24/EinsteinPy-EPEs/blob/master/EPE_00004/EPE_00004.rst) (corresponding [PR](https://github.com/einsteinpy/EinsteinPy-EPEs/pull/4)).
 
 To implement this, I first had to refactor and fix some errors in some of the modules, such as `metric`, `utils` and `coordinates` and also add some new features, such as a `BaseMetric` class and 4-Vector support. Related pull requests and issues are as follows:
 1.  Refactored `metric` and `utils`, and added a `BaseMetric` module: https://github.com/einsteinpy/einsteinpy/pull/512
@@ -50,6 +50,7 @@ To implement this, I first had to refactor and fix some errors in some of the mo
 Then, I worked on the main goal of adding Null Geodesic calculations to EinsteinPy. 
 
 3. Added support for Null Geodesics in Kerr & Schwarzschild Spacetimes and overhauled the corresponding `plotting.geodesic` module, with new features, such as 3D animations, parametric plots and better 2D plots: https://github.com/einsteinpy/einsteinpy/pull/527
+4. Added Jupyter Notebook for `geodesic` and `plotting.geodesic`: https://github.com/einsteinpy/einsteinpy/pull/536
 
 Initially, I was taking the approach, as suggested in [`RAPTOR`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/RAPTOR%20-%20Bronzwaer%20-%202018.pdf), as can be seen in the [commit history of the corresponding PR](https://github.com/einsteinpy/einsteinpy/pull/527/commits). However, the results, that were obtained, were highly inaccurate. A simple check of the 4-Velocity norm (which should be `0`) indicated that this was due to error-accumulation. Moreover, this issue plagued the (then) `Timelike` geodesics module as well. This motivated me to implement the same code in another language and I chose _Mathematica_. I present the outputs from Mathematica and Python, for the same initial conditions, below.
 ##### N.B.: The codes, used to generate all the plots in this Wiki, can be found in [Notebooks](https://github.com/einsteinpy/GSoC-2020/tree/master/Code). I have provided direct links to corresponding notebooks, in the image captions or near the images, as well.
@@ -105,7 +106,7 @@ I present some of the plots, produced through the final API, below. The plots sh
 > ![Animation 60fps](https://github.com/einsteinpy/GSoC-2020/raw/master/Images/Selected%20for%20Wiki/ani.gif)
 ###### (Open the animation .gif in a new tab, if it seems glitchy.)
 
-Furthermore, I have added example Jupyter Notebooks for all the new changes and additions, as part of EinsteinPy Documentation, which can be accessed [here](https://docs.einsteinpy.org/en/latest/jupyter.html).
+Furthermore, I have added example Jupyter Notebooks for all the new changes and additions, as part of EinsteinPy Documentation, which can be accessed [here](https://docs.einsteinpy.org/en/latest/jupyter.html) (all notebooks, under the tags, `metric, bodies, geodesic, coordinates`).
 
 
 #### Other Pull Requests and related Issues:
@@ -122,7 +123,7 @@ Furthermore, I have added example Jupyter Notebooks for all the new changes and 
 * Add support for Radiative Transfer (RT) and redshift calculation
 * Plotting module for Black Hole Shadows (that uses the RT module)
 
-Since, the discussions regarding the RT module were held in previous meetings, I intend to open a PR for it soon. Moreover, I have some improvements planned for various modules, including the new `geodesic` module, some of which have been opened as issues, as linked below:
+Since, the discussions regarding the RT module were held in previous meetings, I intend to open a PR for it soon. The design will be partially, as discussed, in my EPE [here](https://github.com/JeS24/EinsteinPy-EPEs/blob/master/EPE_00004/EPE_00004.rst), which in turned is based on [`RAPTOR`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/RAPTOR%20-%20Bronzwaer%20-%202018.pdf) and [`Odyssey`](https://github.com/einsteinpy/GSoC-2020/blob/master/Resources/Papers/Papers%20from%20Literature%20Survey/Numerical/ODYSSEY%20-%20Pu%20-%202016.pdf). Only difference is the Hamilton-Jacobi approach, that we are taking, instead of solving the Geodesic equations. Moreover, I have some improvements planned for various modules, including the new `geodesic` module, some of which have been opened as issues, as linked below:
 > * [Making the `metric` module purely object-oriented](https://github.com/einsteinpy/einsteinpy/issues/518)
 > * [Addition of new `coordinates` and `metric` classes](https://github.com/einsteinpy/einsteinpy/issues/525)
 > * [Dimensions of Velocity components](https://github.com/einsteinpy/einsteinpy/issues/528)
